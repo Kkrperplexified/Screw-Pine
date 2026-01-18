@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Screwpine | Interactive Lab</title>
+    <style>
+        :root {
+            --sea-teal: #006d77;
+            --sand-gold: #edf6f9;
+            --leaf-spine: #83c5be;
+            --warning-red: #e29578;
+            --terminal-bg: #001219;
+            --glass: rgba(255, 255, 255, 0.95);
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(180deg, var(--sea-teal) 0%, var(--leaf-spine) 100%);
+            background-attachment: fixed;
+            color: #1a1a1a;
+            margin: 0;
+            padding: 0;
+            font-size: 18px; /* Larger base font for mobile */
+        }
+
+        header {
+            background: var(--terminal-bg);
+            color: #ffddd2;
+            padding: 30px 15px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header h1 { margin: 0; font-size: 1.8rem; text-transform: uppercase; letter-spacing: 3px; }
+
+        .nav-scroller {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .nav-item {
+            color: var(--leaf-spine);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9rem;
+            border: 1px solid var(--leaf-spine);
+            padding: 5px 15px;
+            border-radius: 50px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 20px auto;
+            padding: 15px;
+        }
+
+        section {
+            background: var(--glass);
+            margin-bottom: 40px;
+            padding: 35px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            border-top: 8px solid var(--terminal-bg);
+        }
+
+        h2 { color: var(--sea-teal); font-size: 1.8rem; margin-top: 0; }
+
+        /* The Lab Modules */
+        .lab-module {
+            background: #f1f1f1;
+            padding: 20px;
+            border-radius: 20px;
+            border: 2px solid var(--sea-teal);
+        }
+
+        .doodad-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .btn-lab {
+            flex: 1;
+            background: var(--sea-teal);
+            color: white;
+            border: none;
+            padding: 18px 10px;
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 5px 0 #004d55;
+            transition: 0.1s;
+        }
+
+        .btn-lab:active { transform: translateY(4px); box-shadow: none; }
+
+        .scan-readout {
+            background: var(--terminal-bg);
+            color: #00ffcc;
+            padding: 20px;
+            border-radius: 15px;
+            font-family: 'Courier New', monospace;
+            border-left: 5px solid var(--warning-red);
+            min-height: 100px;
+        }
+
+        .slider-group { margin: 25px 0; }
+        input[type=range] { width: 100%; accent-color: var(--sea-teal); height: 20px; }
+
+        .warning-text {
+            font-size: 0.8rem;
+            color: var(--warning-red);
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.4rem; }
+            section { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🌀 Screwpine Lab</h1>
+    <div class="nav-scroller">
+        <a href="#bio" class="nav-item">Botanical</a>
+        <a href="#grow" class="nav-item">Growth</a>
+        <a href="#lab" class="nav-item">Sensors</a>
+    </div>
+</header>
+
+<div class="container">
+
+    <section id="bio">
+        <h2>Botanical Architecture</h2>
+        <p>The <strong>Screwpine</strong> (<em>Pandanus</em>) is not a true pine. It gets its name from the spiral (screw-like) arrangement of its long, sword-shaped leaves.</p>
+        <p><strong>Aerial Prop Roots:</strong> These look like stilts! They allow the plant to stand firm in sandy coastal soils and survive tropical storms.</p>
+        <p class="warning-text">⚠️ Caution: Many species have sharp "teeth" along leaf margins.</p>
+    </section>
+
+    <section id="grow">
+        <h2>Cultivation Protocol</h2>
+        <ul>
+            <li><strong>Salt Tolerance:</strong> Extremely high. Perfect for coastal gardens.</li>
+            <li><strong>Humidity:</strong> Loves tropical air but is surprisingly drought-tolerant once established.</li>
+            <li><strong>Space:</strong> Give it room! The stilt roots spread wide as the plant matures.</li>
+        </ul>
+    </section>
+
+    <section id="lab">
+        <h2>🧪 Sensory Lab v2.0</h2>
+        <div class="lab-module">
+            <div class="doodad-row">
+                <button class="btn-lab" onclick="runScan('fragrance')">👃 Fragrance Scan</button>
+                <button class="btn-lab" onclick="runScan('roots')">🏗️ Root Stability</button>
+            </div>
+
+            <div class="slider-group">
+                <label><strong>Spiral Torque (Leaf Growth)</strong></label>
+                <input type="range" id="torque" min="1" max="360" value="45" oninput="runScan('spiral')">
+                <div style="display: flex; justify-content: space-between; font-size: 0.8rem;">
+                    <span>Linear</span><span>Hyper-Spiral</span>
+                </div>
+            </div>
+
+            <div class="scan-readout" id="readout">
+                [SYSTEM]: INITIALIZING SENSORS...<br>
+                [STATUS]: READY TO SCAN PANDANUS SPECIMEN.
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<script>
+    function runScan(type) {
+        const display = document.getElementById('readout');
+        
+        if(type === 'fragrance') {
+            display.innerHTML = "[SCANNING VOLATILES...]<br>> Scent: Nutty, similar to Basmati rice (typical of P. amaryllifolius).<br>> Intensity: 7.4/10";
+        } else if(type === 'roots') {
+            display.innerHTML = "[STRUCTURAL ANALYSIS...]<br>> Stilt Root Tension: OPTIMAL.<br>> Ground Anchor: 850 Newtons. Ready for high winds.";
+        } else if(type === 'spiral') {
+            const val = document.getElementById('torque').value;
+            display.innerHTML = "[GEOMETRY CALCULATION...]<br>> Phyllotaxis Angle: " + val + "°<br>> Spiral Efficiency: " + (val / 3.6).toFixed(1) + "% Geometric Symmetry.";
+        }
+    }
+</script>
+
+</body>
+</html>
